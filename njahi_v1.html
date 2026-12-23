@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10233f">
+<title>نجاحي NJAHI</title>
+<style>
+:root{--navy:#10233f;--blue:#2463eb;--cyan:#e9f3ff;--bg:#f4f7fb;--ink:#17243a;--muted:#6b7890;--white:#fff;--green:#16865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Tahoma,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#10233f,#1d4d83);color:white;padding:24px 18px 28px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:24px;font-weight:800}.brand small{display:block;font-size:11px;letter-spacing:2px;opacity:.8;margin-top:4px}
+select,button{font:inherit}select{border:0;border-radius:10px;padding:8px;background:white;color:#17243a}
+.welcome{margin-top:22px;font-size:14px;opacity:.9}.headline{font-size:23px;font-weight:800;margin:7px 0}
+.sub{font-size:13px;opacity:.8}.progress-card{margin:-15px 15px 18px;background:white;border-radius:17px;padding:16px;box-shadow:0 7px 22px #10233f12}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:12px}.bar{height:9px;background:#e8edf5;border-radius:20px;margin-top:12px;overflow:hidden}.fill{height:100%;width:0;background:var(--green);border-radius:20px}
+main{padding:0 15px 90px}.section-title{font-size:17px;font-weight:800;margin:22px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:white;border-radius:15px;padding:14px;box-shadow:0 3px 12px #10233f0a}
+.subject{min-height:92px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #edf1f7}
+.subject .emoji{font-size:22px}.subject b{font-size:14px}.subject small{font-size:11px;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{border:0;border-radius:14px;background:white;padding:16px;text-align:right;color:var(--ink);box-shadow:0 3px 12px #10233f0a;cursor:pointer}.action strong{display:block;margin-bottom:5px}.action span{font-size:12px;color:var(--muted)}
+.panel{display:none}.panel.active{display:block}
+.btn{border:0;background:var(--blue);color:white;border-radius:12px;padding:12px 15px;font-weight:700;cursor:pointer}.btn.secondary{background:#e9f1ff;color:#1d4d83}
+.question{font-weight:700;line-height:1.7;margin:12px 0}.option{display:block;width:100%;border:1px solid #e3e9f2;background:white;border-radius:12px;padding:12px;text-align:right;margin:8px 0;cursor:pointer}.option.selected{border-color:var(--blue);background:#eef4ff}.feedback{font-size:13px;margin:12px 0;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e6ebf2;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:transparent;color:var(--muted);font-size:11px;display:flex;flex-direction:column;gap:4px;align-items:center;cursor:pointer}nav button.active{color:var(--blue);font-weight:800}nav i{font-style:normal;font-size:19px}
+.notice{background:#fff8e8;border:1px solid #f4dfaa;color:#74571a;padding:12px;border-radius:12px;font-size:12px;line-height:1.6}
+ul{padding-right:20px;line-height:1.9;font-size:14px}
+@media(min-width:650px){main{max-width:700px;margin:auto}.progress-card{max-width:670px;margin-left:auto;margin-right:auto}header{padding-left:max(18px,calc((100% - 670px)/2));padding-right:max(18px,calc((100% - 670px)/2))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">نجاحي <small>NJAHI • STUDY SMART</small></div>
+ <select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div>
+ <div class="welcome" data-ar="مرحبا بك في طريق النجاح" data-fr="Bienvenue sur le chemin de la réussite" data-en="Welcome to your path to success">مرحبا بك في طريق النجاح</div>
+ <div class="headline" data-ar="كل يوم خطوة نحو التفوق" data-fr="Chaque jour, un pas vers la réussite" data-en="One step closer to success every day">كل يوم خطوة نحو التفوق</div>
+ <div class="sub" data-ar="المراجعة • الامتحانات • التدريب اليومي" data-fr="Révision • Examens • Entraînement quotidien" data-en="Revision • Exams • Daily practice">المراجعة • الامتحانات • التدريب اليومي</div>
+</header>
+<div class="progress-card">
+ <div class="row"><strong data-ar="تقدمك في المراجعة" data-fr="Votre progression" data-en="Your progress">تقدمك في المراجعة</strong><strong id="progressText">0%</strong></div>
+ <div class="muted" data-ar="علّم الدروس التي أنهيتها لتتبع تقدمك." data-fr="Cochez les leçons terminées pour suivre vos progrès." data-en="Mark completed lessons to track your progress.">علّم الدروس التي أنهيتها لتتبع تقدمك.</div>
+ <div class="bar"><div class="fill" id="progressFill"></div></div>
+</div>
+<main>
+<section id="home" class="panel active">
+ <div class="section-title" data-ar="موادك الدراسية" data-fr="Vos matières" data-en="Your subjects">موادك الدراسية</div>
+ <div class="grid" id="subjects"></div>
+ <div class="section-title" data-ar="ابدأ الآن" data-fr="Commencez maintenant" data-en="Start now">ابدأ الآن</div>
+ <div class="actions">
+  <button class="action" onclick="show('revision')"><strong>📚 <span data-ar="المراجعة" data-fr="Révision" data-en="Revision">المراجعة</span></strong><span data-ar="دروس وملخصات" data-fr="Leçons et résumés" data-en="Lessons and summaries">دروس وملخصات</span></button>
+  <button class="action" onclick="show('exam')"><strong>📝 <span data-ar="الامتحانات" data-fr="Examens" data-en="Exams">الامتحانات</span></strong><span data-ar="تدرب على النماذج" data-fr="Entraînez-vous" data-en="Practice papers">تدرب على النماذج</span></button>
+  <button class="action" onclick="show('quiz')"><strong>⏱️ <span data-ar="اختبار اليوم" data-fr="Quiz du jour" data-en="Daily quiz">اختبار اليوم</span></strong><span data-ar="أسئلة مع التصحيح" data-fr="Questions corrigées" data-en="Questions with feedback">أسئلة مع التصحيح</span></button>
+  <button class="action" onclick="show('plan')"><strong>📅 <span data-ar="خطة الدراسة" data-fr="Planning" data-en="Study plan">خطة الدراسة</span></strong><span data-ar="نظم وقتك" data-fr="Organisez votre temps" data-en="Organize your time">نظم وقتك</span></button>
+ </div>
+</section>
+<section id="revision" class="panel">
+ <div class="section-title" data-ar="المراجعة" data-fr="Révision" data-en="Revision">المراجعة</div>
+ <div class="card"><b data-ar="اختر مادة وابدأ بالمراجعة" data-fr="Choisissez une matière" data-en="Choose a subject">اختر مادة وابدأ بالمراجعة</b><div class="muted" style="margin-top:8px" data-ar="هذه نسخة أولية. سنضيف الدروس والملخصات الصحيحة حسب مقررك." data-fr="Version initiale. Nous ajouterons les leçons selon votre programme." data-en="Starter version. We will add lessons based on your curriculum.">هذه نسخة أولية. سنضيف الدروس والملخصات الصحيحة حسب مقررك.</div></div>
+ <div class="grid" id="revisionSubjects" style="margin-top:12px"></div>
+</section>
+<section id="exam" class="panel">
+ <div class="section-title" data-ar="مركز الامتحانات" data-fr="Centre d'examens" data-en="Exam center">مركز الامتحانات</div>
+ <div class="card"><b data-ar="نماذج الامتحانات" data-fr="Sujets d'examen" data-en="Exam papers">نماذج الامتحانات</b><p class="muted" data-ar="سنضيف هنا امتحانات محلية وجهوية مع التصحيح وسلم التنقيط. لن نضع نماذج غير موثوقة." data-fr="Nous ajouterons ici des examens locaux et régionaux avec corrigés et barèmes." data-en="We will add local and regional papers with answer keys and marking schemes.">سنضيف هنا امتحانات محلية وجهوية مع التصحيح وسلم التنقيط. لن نضع نماذج غير موثوقة.</p><div class="notice" data-ar="مهم: يجب التأكد من أن كل نموذج يطابق المستوى والسنة الدراسية." data-fr="Important : vérifier que chaque sujet correspond au niveau et à l'année." data-en="Important: verify each paper matches the grade and school year.">مهم: يجب التأكد من أن كل نموذج يطابق المستوى والسنة الدراسية.</div></div>
+</section>
+<section id="quiz" class="panel">
+ <div class="section-title" data-ar="اختبار تجريبي" data-fr="Quiz d'entraînement" data-en="Practice quiz">اختبار تجريبي</div>
+ <div class="card">
+  <div class="muted" data-ar="الرياضيات • سؤال تجريبي" data-fr="Mathématiques • Exemple" data-en="Math • Sample question">الرياضيات • سؤال تجريبي</div>
+  <div class="question" data-ar="إذا كان 3x = 12، فما قيمة x؟" data-fr="Si 3x = 12, quelle est la valeur de x ?" data-en="If 3x = 12, what is x?">إذا كان 3x = 12، فما قيمة x؟</div>
+  <button class="option" onclick="answer(this,false)">x = 3</button><button class="option" onclick="answer(this,true)">x = 4</button><button class="option" onclick="answer(this,false)">x = 9</button>
+  <div id="feedback" class="feedback" aria-live="polite"></div><button class="btn secondary" onclick="resetQuiz()" data-ar="إعادة الاختبار" data-fr="Recommencer" data-en="Try again">إعادة الاختبار</button>
+ </div>
+</section>
+<section id="plan" class="panel">
+ <div class="section-title" data-ar="خطة الدراسة اليومية" data-fr="Planning quotidien" data-en="Daily study plan">خطة الدراسة اليومية</div>
+ <div class="card"><b data-ar="جلسة مقترحة: 3 ساعات" data-fr="Séance proposée : 3 heures" data-en="Suggested session: 3 hours">جلسة مقترحة: 3 ساعات</b>
+ <ul><li data-ar="25 دقيقة: رياضيات" data-fr="25 min : Mathématiques" data-en="25 min: Math">25 دقيقة: رياضيات</li><li data-ar="25 دقيقة: فيزياء وكيمياء" data-fr="25 min : Physique-chimie" data-en="25 min: Physics and chemistry">25 دقيقة: فيزياء وكيمياء</li><li data-ar="حصتان لمادتين أخريين" data-fr="Deux séances pour deux autres matières" data-en="Two sessions for two other subjects">حصتان لمادتين أخريين</li><li data-ar="25 دقيقة: تمارين وتصحيح" data-fr="25 min : exercices et correction" data-en="25 min: exercises and corrections">25 دقيقة: تمارين وتصحيح</li><li data-ar="مراجعة قصيرة مع فترات راحة" data-fr="Courte révision avec pauses" data-en="Short review with breaks">مراجعة قصيرة مع فترات راحة</li></ul></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-tab="home" onclick="show('home')"><i>⌂</i><span data-ar="الرئيسية" data-fr="Accueil" data-en="Home">الرئيسية</span></button>
+ <button data-tab="revision" onclick="show('revision')"><i>📚</i><span data-ar="المراجعة" data-fr="Révision" data-en="Revision">المراجعة</span></button>
+ <button data-tab="exam" onclick="show('exam')"><i>📝</i><span data-ar="الامتحانات" data-fr="Examens" data-en="Exams">الامتحانات</span></button>
+ <button data-tab="quiz" onclick="show('quiz')"><i>⏱</i><span data-ar="اختبار" data-fr="Quiz" data-en="Quiz">اختبار</span></button>
+ <button data-tab="plan" onclick="show('plan')"><i>📅</i><span data-ar="الخطة" data-fr="Planning" data-en="Plan">الخطة</span></button>
+</nav>
+<script>
+const subjects=[
+ ['📐','الرياضيات','Mathématiques','Mathematics'],['⚡','الفيزياء والكيمياء','Physique-Chimie','Physics & Chemistry'],
+ ['📖','اللغة العربية','Arabe','Arabic'],['🇫🇷','اللغة الفرنسية','Français','French'],
+ ['🇬🇧','اللغة الإنجليزية','Anglais','English'],['🌍','الاجتماعيات','Sciences sociales','Social Studies'],
+ ['🕌','التربية الإسلامية','Éducation islamique','Islamic Education'],['🧬','علوم الحياة والأرض','SVT','Life & Earth Sciences']
+];
+let completed=new Set();
+function renderSubjects(){
+ const lang=document.getElementById('lang').value;
+ const labels=subjects.map(s=>lang==='fr'?s[2]:lang==='en'?s[3]:s[1]);
+ ['subjects','revisionSubjects'].forEach(id=>{
+  document.getElementById(id).innerHTML=subjects.map((s,i)=>`<button class="card subject" onclick="toggleSubject(${i})"><span class="emoji">${s[0]}</span><b>${labels[i]}</b><small>${completed.has(i)?(lang==='fr'?'Terminé':lang==='en'?'Completed':'تمت المراجعة'):(lang==='fr'?'À réviser':lang==='en'?'To review':'لم تراجع بعد')}</small></button>`).join('');
+ });
+ updateProgress();
+}
+function toggleSubject(i){completed.has(i)?completed.delete(i):completed.add(i);renderSubjects()}
+function updateProgress(){let p=Math.round(completed.size/subjects.length*100);document.getElementById('progressText').textContent=p+'%';document.getElementById('progressFill').style.width=p+'%'}
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0)}
+function answer(el,correct){document.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');let lang=document.getElementById('lang').value;document.getElementById('feedback').textContent=correct?(lang==='fr'?'Bonne réponse ! 12 ÷ 3 = 4.':lang==='en'?'Correct! 12 ÷ 3 = 4.':'إجابة صحيحة! نقسم 12 على 3 فنحصل على 4.'):(lang==='fr'?'Pas encore. Réessayez.':lang==='en'?'Not quite. Try again.':'ليست الإجابة الصحيحة. حاول مرة أخرى.');document.getElementById('feedback').style.color=correct?'#16865b':'#b45309'}
+function resetQuiz(){document.querySelectorAll('.option').forEach(b=>b.classList.remove('selected'));document.getElementById('feedback').textContent=''}
+document.getElementById('lang').addEventListener('change',e=>{let l=e.target.value;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-'+l+']').forEach(el=>el.textContent=el.getAttribute('data-'+l));renderSubjects()});
+renderSubjects();
+</script>
+</body></html>
